@@ -1,4 +1,4 @@
-# HelloSplit 0.2.2
+# HelloSplit 0.2.3
 
 A tiny local proxy that splits the first TLS record of every HTTPS connection into two valid records,
 then passes everything else through untouched.
