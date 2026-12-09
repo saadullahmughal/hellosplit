@@ -4,10 +4,10 @@ schema: spec-driven
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
 # Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  HelloSplit is a general tool: never tie specs, designs or tasks to one particular app, website or company.
+  Every change must keep these promises: listen on loopback only, never decrypt traffic, never log payloads, only reshape the first TLS record.
+  Use only the Go standard library, and support Windows, Linux and macOS.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
