@@ -12,24 +12,42 @@ the downloadable programs. Pushing a version tag is what starts the release work
 
 ## Making a release
 
+`main` is protected: changes arrive through a pull request that passes all CI checks, and **every commit must be
+signed** (GitHub shows it as *Verified*). Commit with signing on (see [CONTRIBUTING.md](CONTRIBUTING.md) for the
+setup, and for how contributors are asked to do the same), and merge with **Squash and merge**.
+
 1. Make sure `main` is green (the CI badge or the Actions tab).
-2. Change `version` in `main.go` (for example to `"0.2.2"`) and the heading in `README.md`, then commit and push.
-3. Tag that commit and push the tag. The tag must be `v` + the version in `main.go`:
+2. On a branch, change `version` in `main.go` (for example to `"0.2.3"`) and the heading in `README.md`. Open a
+   pull request, wait for the checks, squash-merge it, then update your copy: `git switch main && git pull`.
+3. Create a **signed** tag on that commit, check the signature, and push the tag. The tag must be `v` + the
+   version in `main.go`:
 
    ```bash
-   git tag v0.2.2
-   git push origin v0.2.2
+   git tag -s v0.2.3 -m "HelloSplit 0.2.3"     # -s signs the tag with your key
+   git tag -v v0.2.3                           # must print: Good signature from ...
+   git push origin v0.2.3
    ```
 
+   If `git tag -v` does not report a good signature, do not push: delete the local tag (`git tag -d v0.2.3`),
+   fix your signing setup and tag again. To sign every tag by default: `git config --global tag.gpgsign true`.
+   After the push, GitHub shows the tag as **Verified** on the Releases and Tags pages. (Tags up to `v0.2.2` were
+   created before this rule and are unsigned.)
+
 4. Watch the **release** run in the Actions tab. When it finishes, the Release appears under *Releases* with
-   one archive per platform (`hellosplit_0.2.2_linux_amd64.tar.gz`, `..._windows_amd64.zip`, and so on) and `checksums.txt`.
+   one archive per platform (`hellosplit_0.2.3_linux_amd64.tar.gz`, `..._windows_amd64.zip`, and so on) and `checksums.txt`.
 
 If the run fails before the Release is created, fix the problem, delete the tag
-(`git tag -d v0.2.2 && git push origin :refs/tags/v0.2.2`) and tag again. (If a one-off glitch caused it
+(`git tag -d v0.2.3 && git push origin :refs/tags/v0.2.3`) and tag again. (If a one-off glitch caused it
 and nothing needs to change, just use **Re-run failed jobs** on the run; the tag stays.)
 
 If you protect `v*` tags with a ruleset (recommended), GitHub also blocks that delete: set the tag ruleset to
 **Disabled**, delete and re-tag, then set it back to **Active**.
+
+**With release immutability on** (Settings, Releases): once a release is *published*, its assets and its tag can no
+longer be changed or deleted, and the tag name can never be reused. A mistake in a published release is fixed
+with the next version number, not by editing. A run that fails before publishing leaves nothing locked, so the
+steps above still work for that case. If a re-run complains that a release "already exists and is immutable",
+use a new version.
 
 ## Verifying a download
 
