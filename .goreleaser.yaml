@@ -42,6 +42,7 @@ changelog:
       - "^docs:"
       - "^test:"
       - "^chore:"
+      - "^Merge pull request" # pull requests are merged with a merge commit; its own commits are listed anyway
 
 release:
   prerelease: auto # tags like v0.3.0-rc1 are published as pre-releases
