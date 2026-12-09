@@ -7,7 +7,7 @@ the downloadable programs. Pushing a version tag is what starts the release work
 
 | Event | Workflow | What it does |
 |---|---|---|
-| push to `main`, any pull request | `ci.yml` | vet + tests on Linux, Windows and macOS (Go 1.22 and latest), race detector, gofmt, cross-compile of every target, and a release **dry run** that publishes nothing |
+| push to `main`, any pull request | `ci.yml` | vet + tests on Linux, Windows and macOS (Go 1.27.0 and the newest 1.27.x), race detector, gofmt, cross-compile of every target, and a release **dry run** that publishes nothing |
 | push of a tag `v*` | `release.yml` | checks tag = version, vets and tests, builds every platform, publishes the GitHub Release (archives + `checksums.txt` + changelog) and attaches build-provenance attestations |
 
 ## Making a release
@@ -42,4 +42,6 @@ SmartScreen or macOS Gatekeeper warnings (that needs paid code signing).
 - Pre-releases: a tag such as `v0.3.0-rc1` is published as a pre-release automatically.
 - Local packaging for sending someone a single zip is still `build.ps1` (not used by CI).
 - The release job runs on one Linux runner and cross-compiles everything, which keeps it fast.
+- Go is pinned to the 1.27 line (`1.27.x`, the newest patch) in CI and releases. When Go 1.28 is out and you
+  want it, raise the `go` line in `go.mod` and the versions in both workflows together.
 - Action versions are kept current by Dependabot (`.github/dependabot.yml`).

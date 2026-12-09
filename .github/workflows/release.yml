@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0 # GoReleaser needs the full history to write the changelog
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version: '1.27.x' # releases are built with the newest 1.27 patch; move to 1.28 deliberately
           cache: false
 
       - name: The tag must match the version in the code

@@ -191,8 +191,7 @@ when HelloSplit stops are logged as `shutdown`). Add `-show-logs` (or `-v`) to w
 
 ## Building from source
 
-Needs Go 1.22 or newer (on macOS 26 or later use Go 1.24 or newer: older Go versions produce macOS programs
-that the system refuses to start, with "dyld: missing LC_UUID load command"). From the `src/` folder:
+Needs Go 1.27 or newer. From the `src/` folder:
 
 ```bash
 go vet ./... && go test ./...                              # checks and unit tests

@@ -1,14 +1,14 @@
 # Build HelloSplit for every platform and assemble the release zip.
 #   .\build.ps1                  vet + test + build all + package release\hellosplit.zip
 #   .\build.ps1 -SkipTests       skip the unit tests
-# Needs Go 1.22+ (on PATH, or at C:\Program Files\Go\bin\go.exe). Nothing here needs admin rights.
+# Needs Go 1.27+ (on PATH, or at C:\Program Files\Go\bin\go.exe). Nothing here needs admin rights.
 param([switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 $go = (Get-Command go -ErrorAction SilentlyContinue).Source
 if (-not $go) { $go = 'C:\Program Files\Go\bin\go.exe' }
-if (-not (Test-Path $go)) { throw 'Go was not found. Install Go 1.22 or newer.' }
+if (-not (Test-Path $go)) { throw 'Go was not found. Install Go 1.27 or newer.' }
 
 & $go vet ./...
 if ($LASTEXITCODE) { throw 'go vet failed' }
