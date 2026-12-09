@@ -28,6 +28,12 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         # Keep 1.22.x in sync with the "go" line in go.mod (the oldest Go we promise to support).
         go-version: ['1.22.x', 'stable']
+        exclude:
+          # Go older than 1.24 links macOS programs without an LC_UUID marker, and macOS 26 (what
+          # macos-latest runs) refuses to start them: even the test binary aborts with
+          # "dyld: missing LC_UUID load command". Go 1.22 stays covered on Linux and Windows.
+          - os: macos-latest
+            go-version: '1.22.x'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
