@@ -42,6 +42,10 @@ SmartScreen or macOS Gatekeeper warnings (that needs paid code signing).
 - Pre-releases: a tag such as `v0.3.0-rc1` is published as a pre-release automatically.
 - Local packaging for sending someone a single zip is still `build.ps1` (not used by CI).
 - The release job runs on one Linux runner and cross-compiles everything, which keeps it fast.
+- The release tooling is pinned too: GoReleaser to an exact version (`version:` in `release.yml` and in the
+  dry-run job of `ci.yml`) and the release job to the `ubuntu-26.04` runner image. Dependabot does not track
+  either, so bump them yourself now and then: check GoReleaser's releases page, and watch the runner-images
+  announcements for an image being retired. CI tests on the `-latest` images, so it warns early when they change.
 - Go is pinned to the 1.27 line (`1.27.x`, the newest patch) in CI and releases. When Go 1.28 is out and you
   want it, raise the `go` line in `go.mod` and the versions in both workflows together.
 - Every GitHub Action in the workflows is pinned to a full commit hash (the version is in the comment after it),
