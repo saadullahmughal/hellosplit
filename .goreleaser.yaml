@@ -36,6 +36,7 @@ checksum:
 
 changelog:
   sort: asc
+  abbrev: 7 # short commit IDs in the release notes (this repository uses 64-character SHA-256 IDs)
   filters:
     exclude:
       - "^docs:"
