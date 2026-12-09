@@ -1,0 +1,46 @@
+# GoReleaser configuration (schema v2). Used by .github/workflows/release.yml (real releases, on tags)
+# and by the "release dry run" job in ci.yml (--snapshot: builds everything, publishes nothing).
+# Try it locally, if you have GoReleaser:   goreleaser release --snapshot --clean
+version: 2
+project_name: hellosplit
+
+builds:
+  - id: hellosplit
+    main: .
+    binary: hellosplit
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+      - -buildvcs=false # no git stamp inside the program, so builds are reproducible
+    ldflags:
+      - -s -w
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  prerelease: auto # tags like v0.3.0-rc1 are published as pre-releases

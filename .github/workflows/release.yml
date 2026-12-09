@@ -1,0 +1,62 @@
+# Release: runs ONLY when a version tag such as v0.2.1 is pushed.
+#   git tag v0.2.1 && git push origin v0.2.1
+# It tests, builds every platform with GoReleaser, publishes a GitHub Release with the archives and
+# checksums.txt, and attaches signed build-provenance attestations (see RELEASING.md).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write      # create the Release and upload the files
+  id-token: write      # lets the attestation step prove which workflow built the files
+  attestations: write  # store the attestations
+
+# Never run two releases at once, and never cancel one half-way.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # GoReleaser needs the full history to write the changelog
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+
+      - name: The tag must match the version in the code
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          have="$(sed -n 's/^[[:space:]]*version = "\(.*\)"/\1/p' main.go | head -n 1)"
+          if [ "$want" != "$have" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version \"$have\" in main.go. Fix one of them and tag again."
+            exit 1
+          fi
+
+      - name: Vet and test before publishing anything
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Attest build provenance of the release files
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt
