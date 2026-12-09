@@ -42,12 +42,5 @@ func isRunning(path string) bool {
 	if err != nil {
 		return false
 	}
-	base := filepath.Base(abs)
-	for _, line := range strings.Split(string(out), "\n") {
-		line = strings.TrimSpace(line)
-		if line == abs || (line != "" && !strings.Contains(line, "/") && line == base) {
-			return true
-		}
-	}
-	return false
+	return psListHas(string(out), path, abs)
 }

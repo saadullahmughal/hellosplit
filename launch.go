@@ -18,10 +18,10 @@ import (
 func resolveProgram(p string) (string, error) {
 	found, err := exec.LookPath(p)
 	if err != nil && errors.Is(err, exec.ErrDot) {
-		// Go refuses a bare name that resolves to the current folder (and returns no path).
-		// The user typed this name on purpose and the full path is shown before anything starts,
-		// so resolve it explicitly as a path in the current folder.
-		found, err = exec.LookPath("." + string(filepath.Separator) + p)
+		// The name only resolves to the current folder. Treat that exactly like "not on PATH", so the
+		// behaviour is the same whether or not Windows' NoDefaultCurrentDirectoryInExePath is set
+		// (it is set on some machines, not on others). The error below says how to run it on purpose.
+		found, err = "", exec.ErrNotFound
 	}
 	if err != nil {
 		if st, serr := os.Stat(p); serr == nil && st.IsDir() {
