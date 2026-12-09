@@ -3,6 +3,10 @@
 A release is a **tag** (a named marker on one commit, like `v0.2.2`) plus a **GitHub Release** page that has
 the downloadable programs. Pushing a version tag is what starts the release workflow; ordinary pushes only run CI.
 
+This page is for the **maintainer**, currently one person: the repository owner. Everyone else is a contributor
+and works from a fork (see [CONTRIBUTING.md](CONTRIBUTING.md)); nobody else has write access, so only the maintainer
+can merge pull requests or push release tags.
+
 ## What runs when
 
 | Event | Workflow | What it does |
@@ -13,12 +17,18 @@ the downloadable programs. Pushing a version tag is what starts the release work
 ## Making a release
 
 `main` is protected: changes arrive through a pull request that passes all CI checks, and **every commit must be
-signed** (GitHub shows it as *Verified*). Commit with signing on (see [CONTRIBUTING.md](CONTRIBUTING.md) for the
-setup, and for how contributors are asked to do the same), and merge with **Squash and merge**.
+signed** (GitHub shows it as *Verified*). These rules apply to the maintainer too (there is no bypass). Commit with
+signing on (see [CONTRIBUTING.md](CONTRIBUTING.md) for the setup).
+
+Merge pull requests with **Create a merge commit**, which is the only method the repository allows. Squash and
+rebase are switched off on purpose: both make GitHub create a *new* commit in place of yours, so your own signature
+would not be on `main`. A merge commit keeps your original signed commits in the history unchanged; GitHub adds one
+merge commit on top and signs that one with its own key.
 
 1. Make sure `main` is green (the CI badge or the Actions tab).
 2. On a branch, change `version` in `main.go` (for example to `"0.2.3"`) and the heading in `README.md`. Open a
-   pull request, wait for the checks, squash-merge it, then update your copy: `git switch main && git pull`.
+   pull request, wait for the checks, merge it with **Create a merge commit**, then update your copy:
+   `git switch main && git pull`.
 3. Create a **signed** tag on that commit, check the signature, and push the tag. The tag must be `v` + the
    version in `main.go`:
 
@@ -49,6 +59,16 @@ with the next version number, not by editing. A run that fails before publishing
 steps above still work for that case. If a re-run complains that a release "already exists and is immutable",
 use a new version.
 
+## Checking who signed what on `main`
+
+```bash
+git log --format="%h %G? key=%GK %s" -10
+```
+
+`%G?` is `G` for a good signature. The maintainer's own commits show the maintainer's key; the merge commits that
+GitHub creates show GitHub's key. Both are expected. A commit with `N` (no signature) or `B` (bad) on `main` should
+not exist, because the signed-commits rule refuses it.
+
 ## Verifying a download
 
 ```bash
@@ -73,3 +93,14 @@ SmartScreen or macOS Gatekeeper warnings (that needs paid code signing).
 - Every GitHub Action in the workflows is pinned to a full commit hash (the version is in the comment after it),
   so a tag that is moved or hijacked upstream cannot change what runs. Dependabot (`.github/dependabot.yml`)
   keeps the hashes current by opening a pull request when a new version exists.
+
+## If more maintainers join later
+
+Today one person maintains the repository, so the rules are set for one person: a pull request needs **0 approvals**
+(you cannot approve your own change) and there is no bypass list. When a second maintainer joins:
+
+- add them as a collaborator with the lowest role that works (**Write** can push branches and release tags, so only
+  add people you trust with that);
+- raise the required approvals on the `main` ruleset to 1, so every change gets a second pair of eyes;
+- have each maintainer sign their own commits and tags with their own key, and update the checks above to expect
+  more than one key.

@@ -1,7 +1,8 @@
 # Contributing to HelloSplit
 
-Thanks for helping. HelloSplit is a small project with one maintainer, so replies are best-effort, but every
-pull request is read.
+Thanks for helping. HelloSplit is a small project with one maintainer (the repository owner), so replies are
+best-effort, but every pull request is read. Everyone else works as a **contributor**: you work in your own fork and
+send a pull request. Only the maintainer has write access to this repository, merges pull requests and makes releases.
 
 ## Ground rules
 
@@ -30,9 +31,11 @@ a release dry run. All of these checks must pass before a change can be merged.
 
 ## Your commits must be signed
 
-`main` only accepts **signed and verified** commits. GitHub also checks the commits on your pull request branch, so
-an unsigned commit there can block the merge, even though the maintainer squash-merges it. Sign your commits
-before you open the PR.
+`main` only accepts **signed and verified** commits. Pull requests are merged with a **merge commit**, which adds
+your commits to `main` exactly as you made them (the repository does not allow squash or rebase merges, because
+those would replace your commit with a new one and your signature would be lost). That means **every commit in your
+pull request must be signed and show as Verified on GitHub**; one unsigned commit blocks the merge. Sign your
+commits before you open the PR.
 
 1. Set up signing once, either way works:
    - **GPG key:** `git config --global user.signingkey <KEYID>` and `git config --global commit.gpgsign true`
@@ -52,6 +55,10 @@ git push --force-with-lease
 (Force-pushing is fine on your own branch; it is only blocked on `main`.) Details:
 [GitHub: About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification).
 
+**If `main` moves on while your pull request is open**, bring your branch up to date with
+`git fetch origin` and `git rebase origin/main`, then `git push --force-with-lease`. With `commit.gpgsign` turned
+on, git signs the rewritten commits again automatically. Please avoid merging `main` into your branch.
+
 ## Changing the GitHub workflows
 
 Every GitHub Action in `.github/workflows/` is pinned to a full commit hash, with the version in a comment
@@ -60,8 +67,9 @@ Dependabot updates the hashes. If you add or change an action, look up its commi
 
 ## Releases
 
-Releases are made by the maintainer; see [RELEASING.md](RELEASING.md). Release tags are **signed** as well, but you do not
-need to do anything about that.
+Only the maintainer makes releases; see [RELEASING.md](RELEASING.md). Release tags are **signed** with the maintainer's
+key, so there is nothing for contributors to do. Your commits, with your signatures, will be part of the history of
+the release.
 
 ## License
 
