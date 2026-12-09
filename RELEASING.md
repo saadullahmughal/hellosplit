@@ -25,7 +25,11 @@ the downloadable programs. Pushing a version tag is what starts the release work
    one archive per platform (`hellosplit_0.2.2_linux_amd64.tar.gz`, `..._windows_amd64.zip`, and so on) and `checksums.txt`.
 
 If the run fails before the Release is created, fix the problem, delete the tag
-(`git tag -d v0.2.2 && git push origin :refs/tags/v0.2.2`) and tag again.
+(`git tag -d v0.2.2 && git push origin :refs/tags/v0.2.2`) and tag again. (If a one-off glitch caused it
+and nothing needs to change, just use **Re-run failed jobs** on the run; the tag stays.)
+
+If you protect `v*` tags with a ruleset (recommended), GitHub also blocks that delete: set the tag ruleset to
+**Disabled**, delete and re-tag, then set it back to **Active**.
 
 ## Verifying a download
 
