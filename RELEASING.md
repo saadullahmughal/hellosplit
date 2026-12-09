@@ -44,4 +44,6 @@ SmartScreen or macOS Gatekeeper warnings (that needs paid code signing).
 - The release job runs on one Linux runner and cross-compiles everything, which keeps it fast.
 - Go is pinned to the 1.27 line (`1.27.x`, the newest patch) in CI and releases. When Go 1.28 is out and you
   want it, raise the `go` line in `go.mod` and the versions in both workflows together.
-- Action versions are kept current by Dependabot (`.github/dependabot.yml`).
+- Every GitHub Action in the workflows is pinned to a full commit hash (the version is in the comment after it),
+  so a tag that is moved or hijacked upstream cannot change what runs. Dependabot (`.github/dependabot.yml`)
+  keeps the hashes current by opening a pull request when a new version exists.
