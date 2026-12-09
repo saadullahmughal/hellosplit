@@ -29,7 +29,7 @@ import (
 
 const (
 	appName = "HelloSplit"
-	version = "0.2.1"
+	version = "0.2.2"
 	credits = "Developed by Saadullah. Design, code and testing assistance from Claude (Anthropic). Released under the MIT License."
 
 	maxLogBytes = 10 << 20 // the log file is rotated once (to <name>.1) when it passes this size
