@@ -79,6 +79,18 @@ gh attestation verify hellosplit_0.2.2_linux_amd64.tar.gz -R <owner>/<repo>   # 
 Attestations prove where a file was built, not that the code is bug-free. They do not remove the Windows
 SmartScreen or macOS Gatekeeper warnings (that needs paid code signing).
 
+**`gh release verify` and `gh release verify-asset` do not work on this repository (yet).** The repository uses
+SHA-256 object IDs (64 characters). With `gh` 2.92.0 those two commands look the release's attestation up under a
+`sha1:` label and answer "no attestations for tag ...", although the attestation exists: the API finds it under
+`sha256:`. This is a limitation of the `gh` version, not a problem with the release. Use `gh attestation verify`
+(above) to check a file, and read the release's immutability from the API:
+
+```bash
+gh api repos/<owner>/<repo>/releases/tags/v0.2.3 --jq '{immutable, draft, published_at}'
+```
+
+Try the two commands again after a `gh` update; if they start working they are the more direct check.
+
 ## Notes
 
 - Pre-releases: a tag such as `v0.3.0-rc1` is published as a pre-release automatically.
