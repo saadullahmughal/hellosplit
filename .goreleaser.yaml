@@ -26,8 +26,14 @@ archives:
       - goos: windows
         formats: [zip]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    # Each archive gets the README written for its own platform (docs/bundle/README_<os>.md, where <os> is
+    # linux, darwin or windows) saved as README.md inside the archive, plus the shared usage guide.
+    # The README in the repository root is the GitHub front page and is not shipped.
     files:
-      - README.md
+      - src: "docs/bundle/README_{{ .Os }}.md"
+        dst: README.md
+      - src: docs/USAGE.md
+        dst: USAGE.md
       - LICENSE
 
 checksum:
