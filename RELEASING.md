@@ -26,8 +26,8 @@ would not be on `main`. A merge commit keeps your original signed commits in the
 merge commit on top and signs that one with its own key.
 
 1. Make sure `main` is green (the CI badge or the Actions tab).
-2. On a branch, change `version` in `main.go` (for example to `"0.2.3"`) and the heading in `README.md`. Open a
-   pull request, wait for the checks, merge it with **Create a merge commit**, then update your copy:
+2. On a branch, change `version` in `main.go` (for example to `"0.2.3"`); that is the only place the version
+   lives (the docs do not mention it). Open a pull request, wait for the checks, merge it with **Create a merge commit**, then update your copy:
    `git switch main && git pull`.
 3. Create a **signed** tag on that commit, check the signature, and push the tag. The tag must be `v` + the
    version in `main.go`:
@@ -94,7 +94,12 @@ Try the two commands again after a `gh` update; if they start working they are t
 ## Notes
 
 - Pre-releases: a tag such as `v0.3.0-rc1` is published as a pre-release automatically.
-- Local packaging for sending someone a single zip is still `build.ps1` (not used by CI).
+- What goes into each release archive: the program, `LICENSE`, `USAGE.md` (from `docs/USAGE.md`) and a `README.md`
+  taken from `docs/bundle/README_<os>.md` for that archive's platform (`linux`, `darwin` or `windows`); see
+  `archives.files` in `.goreleaser.yaml`. The `README.md` in the repository root is only the GitHub front page.
+  Edit the platform instructions in `docs/bundle/`, and keep them free of version numbers.
+- To try the packaging locally without publishing anything: `goreleaser release --snapshot --clean` (archives
+  land in `dist/`). `build.ps1` / `build.sh all` only compile the programs into `dist/`; they make no archives.
 - The release job runs on one Linux runner and cross-compiles everything, which keeps it fast.
 - The release tooling is pinned too: GoReleaser to an exact version (`version:` in `release.yml` and in the
   dry-run job of `ci.yml`) and the release job to the `ubuntu-26.04` runner image. Dependabot does not track

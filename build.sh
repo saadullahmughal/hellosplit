@@ -2,7 +2,7 @@
 # Build HelloSplit for this machine, or for every platform with "all".
 #   ./build.sh          builds ./hellosplit for this machine
 #   ./build.sh all      builds every platform into ./dist
-# Needs Go 1.27 or newer. (The release zip itself is assembled by build.ps1 on Windows.)
+# Needs Go 1.27 or newer. (Release archives are made by GoReleaser in CI; see RELEASING.md.)
 set -e
 cd "$(dirname "$0")"
 go vet ./...
